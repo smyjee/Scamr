@@ -57,6 +57,12 @@ All metrics are measured offline, in the test suite or in the browser's develope
 | No requests to other origins with the AI feature off | 0 | `tests/e2e/smoke.spec.ts` |
 | Lighthouse (mobile) | Accessibility 100, Best Practices 100 | Lighthouse in Chrome DevTools against a deployed preview |
 
+Current results (`npm test`, 2027-01-01):
+
+- **Detection:** 79/79 scams (100%) are not "Looks OK", and 72/79 (91.1%) are "Likely scam".
+- **False positives:** 0/40 benign messages (0%) are "Likely scam", and 0/40 are "Be careful".
+- **Initial JS:** 3.3 KB gzip. The deferred engine is 87.6 KB gzip.
+
 ## Scoring rubric
 
 Every check produces a finding with a fixed weight. The score is the sum of the weights of the **distinct** findings (each ID counts once, at its highest weight), capped at 100.
