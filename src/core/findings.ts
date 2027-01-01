@@ -205,8 +205,7 @@ export const CRITICAL_FLOOR = 90;
 /** Verdict thresholds: score < CAREFUL_AT is "Looks OK", >= SCAM_AT is "Likely scam". */
 export const CAREFUL_AT = 25;
 export const SCAM_AT = 60;
-/** Longest message Scamr will check (characters). */
-export const MAX_INPUT = 20_000;
+export { MAX_INPUT } from './limits';
 
 export const DISCLAIMER =
   'Scamr uses built-in rules (a heuristic) and never opens links or calls numbers. "Looks OK" is not a guarantee. If in doubt, contact the organisation through its official app or website.';

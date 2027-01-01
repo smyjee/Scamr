@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Scamr: is this message a scam?</title>
+    <meta name="description" content="Paste a suspicious text, WhatsApp message, email or voicemail transcript. Scamr explains which scam it matches, the tricks it uses and what to do next, privately on your device." />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <!-- Applies a saved theme before first paint. External because the CSP allows no inline scripts. -->
+    <script src="/theme-init.js"></script>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the message checker</a>
+
+    <!-- Shared portfolio header slot: replace the contents to use the common header. -->
+    <header id="site-header" class="site-header" data-slot="portfolio-header">
+      <div class="bar">
+        <span class="brand"><span class="brand-mark" aria-hidden="true">❢</span> Scamr</span>
+        <nav class="header-nav" aria-label="Site">
+          <span id="portfolio-link-slot"></span>
+          <button type="button" id="theme-toggle" class="ghost-button" aria-pressed="false">Dark theme</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="intro" aria-labelledby="title">
+        <h1 id="title">Is this message a scam?</h1>
+        <p class="lede">Paste the message you're not sure about: a text, WhatsApp or DM, an email or a voicemail transcript. Scamr explains, in plain English, <strong>which scam it matches</strong> and which tricks it uses, and tells you what to do next. It never opens links or calls numbers, and <strong>nothing leaves your device</strong>.</p>
+      </section>
+
+      <form id="check-form" class="card" novalidate>
+        <label for="message-input" class="field-label">Message</label>
+        <textarea id="message-input" name="message" rows="6" spellcheck="false" autocomplete="off" placeholder="e.g. Royal Mail: Your parcel is on hold due to an unpaid shipping fee of £1.45. Pay now at royalmail-redelivery.top/pay" aria-describedby="input-hint"></textarea>
+        <p id="input-hint" class="hint">Paste the whole message, up to 20,000 characters. Nothing is sent anywhere.</p>
+        <div class="actions">
+          <button type="submit" class="primary-button" id="check-button">Check message</button>
+          <button type="button" class="secondary-button" id="paste-button" hidden>Paste</button>
+          <button type="button" class="secondary-button" id="clear-button">Clear</button>
+        </div>
+        <div class="examples" role="group" aria-labelledby="examples-label">
+          <span id="examples-label" class="examples-label">Try an example:</span>
+          <button type="button" class="chip" data-example="scam">A scam text</button>
+          <button type="button" class="chip" data-example="safe">A genuine bank code</button>
+        </div>
+      </form>
+
+      <section id="results" class="results" aria-live="polite" aria-atomic="false" tabindex="-1" aria-label="Results"></section>
+
+      <section class="card about" aria-labelledby="how-title">
+        <h2 id="how-title">How Scamr works</h2>
+        <ul class="plain-list">
+          <li><strong>It reads the message, nothing more.</strong> Scamr never opens links, calls numbers or loads images from the message, so nothing in it can reach you or tell the scammer you looked.</li>
+          <li><strong>It runs in your browser.</strong> The message is checked on your device and is not sent anywhere.</li>
+          <li><strong>It recognises scam scripts.</strong> Parcel fees, fake tolls and fines, "Hi Mum" texts, bank "safe account" calls, job and crypto scams and more, plus the pressure tricks they use.</li>
+          <li><strong>It explains, not just scores.</strong> You see the words that worried it, why they matter, and what to do next.</li>
+          <li><strong>It's a helper, not a guarantee.</strong> "Looks OK" means no common scam signs were found. A new scam can still look normal, so if a message asks for money or details, check with the sender another way.</li>
+        </ul>
+      </section>
+
+      <section class="card about" id="privacy" aria-labelledby="privacy-title">
+        <h2 id="privacy-title">Privacy</h2>
+        <ul class="plain-list">
+          <li><strong>No analytics, no tracking, no cookies.</strong></li>
+          <li>Your message is checked on your device. It is not uploaded, logged or stored.</li>
+          <li>The only thing saved is your light/dark theme choice, in your browser's local storage.</li>
+          <li id="privacy-ai" hidden>If you press <em>Explain in more detail</em>, Scamr first shows you exactly what it will send: the message (with numbers and email addresses removed unless you choose otherwise), the list of findings and the verdict. It goes to an AI model on Cloudflare Workers AI. Nothing is sent unless you confirm, and nothing is stored.</li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Shared portfolio footer slot: replace the contents to use the common footer. -->
+    <footer id="site-footer" class="site-footer" data-slot="portfolio-footer">
+      <p>Scamr is a free, privacy-first tool. No analytics, no tracking, no cookies. <span id="portfolio-footer-slot"></span></p>
+    </footer>
+  </body>
+</html>

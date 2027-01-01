@@ -1,0 +1,16 @@
+# Security headers for every static route (Cloudflare Workers static assets).
+# No analytics, no third-party scripts or fonts. Turnstile (challenges.cloudflare.com)
+# is loaded only after a visitor clicks "Explain in more detail", and only if configured.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://challenges.cloudflare.com; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'self'; frame-src https://challenges.cloudflare.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), hid=(), midi=(), magnetometer=(), gyroscope=(), accelerometer=(), display-capture=(), fullscreen=(), clipboard-read=(self), clipboard-write=(self), interest-cohort=(), browsing-topics=()
+
+/share-sw.js
+  Cache-Control: no-cache
+  Service-Worker-Allowed: /

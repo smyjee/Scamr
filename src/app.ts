@@ -1,0 +1,27 @@
+// The analysis engine and result rendering. Loaded as its own chunk (it carries
+// the bundled Public Suffix List and the scam rules), fetched from our own origin
+// when the browser is idle or the message box is focused, and never re-fetched.
+import { analyze, InputTooLongError, type Report } from './core/analyze';
+import type { Region } from './core/region';
+import { append, clear, h } from './ui/dom';
+import { reportView, type RenderOptions } from './ui/render';
+
+export { InputTooLongError };
+
+export interface ShowOptions {
+  region?: Region;
+  slots?: RenderOptions['slots'];
+}
+
+export function showReport(results: HTMLElement, text: string, opts: ShowOptions = {}): Report | null {
+  clear(results);
+  try {
+    const report = analyze(text, { region: opts.region });
+    append(results, reportView(report, { slots: opts.slots }));
+    return report;
+  } catch (err) {
+    if (!(err instanceof InputTooLongError)) throw err;
+    append(results, h('section', { class: 'card' }, h('p', { class: 'error', role: 'alert' }, `${err.message} Paste just the part you're unsure about.`)));
+    return null;
+  }
+}
