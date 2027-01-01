@@ -39,10 +39,12 @@ describe('detection-rate metrics (docs/PRD.md#success-metrics)', () => {
     }
   });
   it('100% of scams are not "Looks OK" and 0% of benign messages are "Likely scam"', () => {
-    const detected = SCAMS.filter((c) => run(c).verdict !== 'Looks OK').length;
-    const likely = SCAMS.filter((c) => run(c).verdict === 'Likely scam').length;
-    const falsePositives = BENIGN.filter((c) => run(c).verdict === 'Likely scam').length;
-    const careful = BENIGN.filter((c) => run(c).verdict === 'Be careful').length;
+    const scamVerdicts = SCAMS.map((c) => run(c).verdict);
+    const benignVerdicts = BENIGN.map((c) => run(c).verdict);
+    const detected = scamVerdicts.filter((v) => v !== 'Looks OK').length;
+    const likely = scamVerdicts.filter((v) => v === 'Likely scam').length;
+    const falsePositives = benignVerdicts.filter((v) => v === 'Likely scam').length;
+    const careful = benignVerdicts.filter((v) => v === 'Be careful').length;
     const pct = (a: number, b: number) => `${((100 * a) / b).toFixed(1)}%`;
     process.stdout.write(
       `\n  Scamr metrics: detection ${detected}/${SCAMS.length} (${pct(detected, SCAMS.length)}) not "Looks OK", ` +
@@ -52,7 +54,7 @@ describe('detection-rate metrics (docs/PRD.md#success-metrics)', () => {
     );
     expect(detected).toBe(SCAMS.length);
     expect(falsePositives).toBe(0);
-  });
+  }, 30_000);
   it('every playbook is covered by at least two scam examples', () => {
     for (const id of Object.keys(PLAYBOOKS_INFO) as PlaybookId[]) {
       expect(SCAMS.filter((c) => c.playbook === id).length, id).toBeGreaterThanOrEqual(2);

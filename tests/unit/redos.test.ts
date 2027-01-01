@@ -9,6 +9,7 @@ import { CONTACT_PATTERNS } from '../../src/core/contacts';
 import { CUES } from '../../src/core/cues';
 import { MAX_INPUT } from '../../src/core/findings';
 import { LINK_PATTERNS } from '../../src/core/links';
+import { MASKS } from '../../src/core/mask';
 import { NEGATION_PATTERN } from '../../src/core/patterns';
 import { lintPattern } from '../../src/core/redos';
 import { SPACED_WORD } from '../../src/core/tricks';
@@ -21,6 +22,7 @@ const patterns: Array<[string, RegExp]> = [
   ['brand names (cased)', BRAND_CASED_PATTERN],
   ['negation', NEGATION_PATTERN],
   ['spaced word', SPACED_WORD],
+  ...Object.entries(MASKS).map(([k, re]) => [`mask ${k}`, re] as [string, RegExp]),
 ];
 
 describe('static pattern lint', () => {
