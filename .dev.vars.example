@@ -1,0 +1,5 @@
+# Secrets for `npm run preview:cf` (copy to .dev.vars, which is git-ignored).
+# Turnstile *secret* key. Use 1x0000000000000000000000000000000AA for local testing.
+TURNSTILE_SECRET_KEY=
+# Optional Workers AI model override.
+AI_MODEL=@cf/meta/llama-3.1-8b-instruct

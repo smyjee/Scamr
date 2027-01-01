@@ -1,0 +1,28 @@
+{
+  // Cloudflare Workers with static assets (same setup as the other tools).
+  // The static site in ./dist is served directly, with public/_headers applied.
+  // Only /api/* reaches the Worker (worker/index.ts), which serves the optional
+  // "Explain in more detail" AI feature. Without a Turnstile key it stays unused.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "scamr",
+  "compatibility_date": "2026-12-01",
+  "main": "worker/index.ts",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  // Workers AI, used only when a visitor confirms "Explain in more detail".
+  "ai": { "binding": "AI" },
+  "vars": { "AI_MODEL": "@cf/meta/llama-3.1-8b-instruct" },
+  // No logs: request bodies contain the message being checked.
+  "observability": { "enabled": false },
+  "workers_dev": true,
+  "preview_urls": false
+
+  // Optional per-IP rate limiting binding. Without it the Worker uses a
+  // best-effort in-memory limiter. To enable, add:
+  // "ratelimits": [{ "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }]
+  //
+  // TURNSTILE_SECRET_KEY is a secret: set it with `npx wrangler secret put TURNSTILE_SECRET_KEY`.
+}

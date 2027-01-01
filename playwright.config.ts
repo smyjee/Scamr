@@ -9,6 +9,9 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PORT}`,
     trace: 'off',
+    // The share-target service worker is tested as a unit (tests/unit/handoff.test.ts);
+    // blocking it keeps every request visible to the same-origin checks.
+    serviceWorkers: 'block',
   },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
