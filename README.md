@@ -140,7 +140,7 @@ To try the optional AI explanation locally:
 `npm run size` reports two groups of files:
 
 - **initial:** the page shell referenced by `index.html`, about 3 KB of JS (gzip). This is what the 60 KB budget applies to.
-- **deferred:** the analysis engine, about 88 KB (gzip). It includes `tldts` and its bundled Public Suffix List, the brand list and the scam rules. It is loaded from the site's own origin as soon as the browser is idle, or when the message box is focused.
+- **deferred:** the analysis engine, about 91 KB (gzip). It includes `tldts` and its bundled Public Suffix List, the brand list and the scam rules. It is loaded from the site's own origin as soon as the browser is idle, or when the message box is focused.
 
 ## Deploying to Cloudflare (free tier)
 

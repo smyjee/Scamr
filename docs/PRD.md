@@ -61,7 +61,7 @@ Current results (`npm test`, 2027-01-01):
 
 - **Detection:** 79/79 scams (100%) are not "Looks OK", and 72/79 (91.1%) are "Likely scam".
 - **False positives:** 0/40 benign messages (0%) are "Likely scam", and 0/40 are "Be careful".
-- **Initial JS:** 3.3 KB gzip. The deferred engine is 87.6 KB gzip.
+- **Initial JS:** 3.3 KB gzip. The deferred engine (with the reporting and AI panels) is 91.4 KB gzip.
 
 ## Scoring rubric
 
