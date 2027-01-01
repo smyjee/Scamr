@@ -4,20 +4,24 @@
 import { analyze, InputTooLongError, type Report } from './core/analyze';
 import type { Region } from './core/region';
 import { append, clear, h } from './ui/dom';
+import { reportPanel } from './ui/report';
 import { reportView, type RenderOptions } from './ui/render';
 
 export { InputTooLongError };
 
 export interface ShowOptions {
-  region?: Region;
+  region: Region;
+  /** Called when the reader picks a different region in "Where to report it". */
+  onRegion: (region: Region) => void;
   slots?: RenderOptions['slots'];
 }
 
-export function showReport(results: HTMLElement, text: string, opts: ShowOptions = {}): Report | null {
+export function showReport(results: HTMLElement, text: string, opts: ShowOptions): Report | null {
   clear(results);
   try {
     const report = analyze(text, { region: opts.region });
-    append(results, reportView(report, { slots: opts.slots }));
+    const reportSlot = (slot: HTMLElement, r: Report) => reportPanel(slot, r, opts.region, opts.onRegion);
+    append(results, reportView(report, { slots: [reportSlot, ...(opts.slots ?? [])] }));
     return report;
   } catch (err) {
     if (!(err instanceof InputTooLongError)) throw err;

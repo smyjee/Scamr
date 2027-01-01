@@ -137,3 +137,30 @@ test('an over-long message gets a clear error', async ({ page }) => {
   await page.getByRole('button', { name: 'Check message' }).click();
   await expect(page.getByRole('alert')).toContainText('up to 20,000');
 });
+
+test('reporting: region picker, official links only, copy a summary', async ({ page, context, baseURL }, info) => {
+  const { requests, consoleErrors } = await setup(page);
+  if (info.project.name === 'desktop') await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/');
+  await check(page, SCAM);
+  const select = page.getByLabel('Where are you?');
+  await select.selectOption('UK');
+  await expect(page.locator('.channels')).toHaveAttribute('data-region', 'UK');
+  await expect(page.locator('.channels')).toContainText('7726');
+  await expect(page.getByRole('link', { name: 'Open reportfraud.police.uk' })).toHaveAttribute('href', 'https://www.reportfraud.police.uk/');
+  await expect(select).toBeFocused();
+  await select.selectOption('IN');
+  await expect(page.locator('.channels')).toContainText('1930');
+  await page.getByRole('button', { name: 'Copy a report summary' }).click();
+  await expect(page.locator('.copy-status')).not.toBeEmpty();
+  if (info.project.name === 'desktop') {
+    const copied = await page.evaluate(() => navigator.clipboard.readText());
+    expect(copied).toContain('hxxps://usps-redelivery[.]top/pay');
+  }
+  // The links the page renders are official reporting pages only, never the message's links.
+  const hrefs = await page.locator('a[href^="http"]').evaluateAll((els) => els.map((a) => (a as HTMLAnchorElement).href));
+  for (const href of hrefs) expect(href).toMatch(/gov\.in|sancharsaathi/);
+  await expectNoLinkTo(page, 'usps-redelivery');
+  expectSameOrigin(requests, baseURL!);
+  expect(consoleErrors).toEqual([]);
+});

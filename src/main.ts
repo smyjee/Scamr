@@ -31,7 +31,10 @@ function reveal(results: HTMLElement): void {
   heading?.focus({ preventScroll: true });
 }
 
-async function check(text: string): Promise<void> {
+// The reader's region: guessed from the browser language, changeable in "Where to report it". Never saved.
+let region = guessRegion(navigator.languages ?? [navigator.language]);
+
+async function check(text: string, opts: { reveal?: boolean } = {}): Promise<void> {
   const results = $('results');
   if (!text.trim()) {
     showMessage('Paste a message first.');
@@ -44,8 +47,15 @@ async function check(text: string): Promise<void> {
   }
   try {
     const mod = await engine();
-    mod.showReport(results, text, { region: guessRegion(navigator.languages ?? [navigator.language]) });
-    reveal(results);
+    mod.showReport(results, text, {
+      region,
+      onRegion: (r) => {
+        // Phone numbers are judged "international" relative to the region, so check again.
+        region = r;
+        void check(text, { reveal: false }).then(() => $('report-region').focus());
+      },
+    });
+    if (opts.reveal !== false) reveal(results);
   } catch {
     enginePromise = null;
     showMessage('Scamr could not load its checker. Check your connection and try again.');
